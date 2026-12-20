@@ -10,12 +10,18 @@ import Icone from './Icone.astro';
       <p class="lead" data-reveal>
         A GO-020 é hoje um dos eixos mais consolidados de alto padrão em Goiânia, com infraestrutura, mobilidade e valorização contínua.
       </p>
+      <dl class="local-fatos" data-reveal>
+        <div><dt>15 min</dt><dd>do Shopping Flamboyant</dd></div>
+        <div><dt>GO-020</dt><dd>eixo de alto padrão de Goiânia</dd></div>
+        <div><dt>Ciclovia</dt><dd>de acesso prevista no projeto</dd></div>
+      </dl>
       <a class="link-seta" href="https://www.google.com/maps/search/?api=1&query=Gran+Lago+Condom%C3%ADnio+Horizontal+GO-020" target="_blank" rel="noopener" data-reveal>
         Ver no Google Maps <Icone nome="setaDiagonal" />
       </a>
     </div>
     <div class="local-mapa" data-reveal="fade">
-      <Foto src="/img/mapa.webp" alt="Mapa com a localização do Gran Lago na GO-020" class="local-foto" data-parallax="-6" />
+      <Foto src="/img/mapa.webp" alt="Mapa ilustrado da região, com o Gran Lago na GO-020" largura={1600} altura={1191} class="local-foto" />
+      <Foto src="/img/go020-trevo.webp" alt="Vista aérea do trevo da GO-020" largura={1180} altura={1080} class="local-aerea" data-parallax="-14" />
     </div>
   </div>
 </section>
@@ -24,6 +30,14 @@ import Icone from './Icone.astro';
   .local { background: var(--bg-2); }
   .local-grid { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(40px, 6vw, 96px); align-items: center; }
   .local-texto { display: grid; gap: 22px; justify-items: start; }
-  .local-mapa :global(.local-foto) { border-radius: var(--raio); aspect-ratio: 4 / 3; }
+  .local-mapa { position: relative; padding-bottom: 12%; }
+  .local-mapa :global(.local-foto) { border-radius: var(--raio); aspect-ratio: 1600 / 1191; background: #fff; }
+  .local-mapa :global(.local-foto img) { object-fit: contain; }
+  .local-mapa :global(.local-aerea) { position: absolute; left: -8%; bottom: 0; width: 42%; aspect-ratio: 1; border-radius: var(--raio); box-shadow: var(--sombra); border: 6px solid var(--bg-2); }
+  .local-fatos { display: grid; grid-template-columns: repeat(3, auto); gap: 20px 32px; margin: 8px 0; }
+  .local-fatos div { display: grid; gap: 2px; }
+  .local-fatos dt { font-family: var(--display); font-size: 1.6rem; letter-spacing: -0.03em; }
+  .local-fatos dd { margin: 0; font-size: 0.88rem; color: var(--fg-soft); max-width: 16ch; }
+  @media (max-width: 900px) { .local-mapa :global(.local-aerea) { left: auto; right: 4%; width: 38%; } .local-fatos { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 900px) { .local-grid { grid-template-columns: 1fr; } }
 </style>

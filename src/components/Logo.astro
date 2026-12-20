@@ -1,15 +1,22 @@
 ---
-// Logo provisória em texto. Quando o arquivo oficial chegar (public/img/logo.svg), troque aqui.
-interface Props { class?: string }
-const { class: cls } = Astro.props;
+// Logo oficial do Gran Lago. "tom" decide a cor: claro (branco), escuro ou auto (segue o fundo do cabeçalho).
+interface Props { class?: string; tom?: 'claro' | 'escuro' | 'auto' }
+const { class: cls, tom = 'auto' } = Astro.props;
 ---
-<span class:list={['logo', cls]} translate="no">
-  <span class="logo-nome">Gran<em>Lago</em></span>
-  <span class="logo-sub">Condomínio Horizontal</span>
+<span class:list={['logo', `tom-${tom}`, cls]}>
+  <img class="logo-claro" src="/img/logo-branco.png" alt="Gran Lago Condomínio Horizontal" width="215" height="75" />
+  <img class="logo-escuro" src="/img/logo-escuro.png" alt="" aria-hidden="true" width="215" height="75" />
 </span>
 <style>
-  .logo { display: inline-grid; line-height: 1; font-family: var(--display); }
-  .logo-nome { font-size: 1.5rem; font-weight: 300; letter-spacing: -0.04em; }
-  .logo-nome em { font-style: normal; font-weight: 700; margin-left: 0.12em; }
-  .logo-sub { font-family: var(--sans); font-size: 0.56rem; letter-spacing: 0.28em; text-transform: uppercase; margin-top: 5px; opacity: 0.75; }
+  .logo { display: inline-grid; }
+  .logo img { grid-area: 1 / 1; height: 42px; width: auto; transition: opacity 0.4s; }
+  .tom-claro .logo-escuro, .tom-escuro .logo-claro { display: none; }
+  .tom-escuro .logo-escuro { position: static; }
+  .tom-auto .logo-escuro { opacity: 0; }
+  :global(.cab.solido) .tom-auto .logo-claro, :global(.cab:not(.sobre-imagem)) .tom-auto .logo-claro, :global(body.menu-aberto) .tom-auto .logo-claro { opacity: 0; }
+  :global(.cab.solido) .tom-auto .logo-escuro, :global(.cab:not(.sobre-imagem)) .tom-auto .logo-escuro, :global(body.menu-aberto) .tom-auto .logo-escuro { opacity: 1; }
+  @media (prefers-color-scheme: dark) {
+    :global(.cab) .tom-auto .logo-claro { opacity: 1 !important; }
+    :global(.cab) .tom-auto .logo-escuro { opacity: 0 !important; }
+  }
 </style>

@@ -6,15 +6,13 @@ import Icone from './Icone.astro';
 <footer class="rod escura">
   <div class="container">
     <div class="rod-topo">
-      <Logo class="rod-logo" />
+      <Logo class="rod-logo" tom="claro" />
       <nav aria-label="Rodapé"><ul>{menu.map((m) => <li><a href={m.href}>{m.label}</a></li>)}</ul></nav>
       <a class="rod-insta" href={site.contato.instagram} target="_blank" rel="noopener" aria-label="Instagram da Urbanizamos"><Icone nome="instagram" /></a>
     </div>
     <div class="rod-marcas">
-      <span>Realização</span>
-      <a href={site.links.urbanizamos} target="_blank" rel="noopener" translate="no">Urbanizamos</a>
-      <span>Vendas</span>
-      <a href={site.links.vgv} target="_blank" rel="noopener" translate="no">VGV+</a>
+      <a href={site.links.urbanizamos} target="_blank" rel="noopener"><img src="/img/marcas/urbanizamos-branco.png" alt="Urbanizamos Incorporadora" width="372" height="100" loading="lazy" /></a>
+      <a href={site.links.vgv} target="_blank" rel="noopener"><img src="/img/marcas/vgv-branco.png" alt="+VGV Brasil" width="342" height="100" loading="lazy" /></a>
     </div>
     <p class="rod-legal">{site.legal}</p>
     <p class="rod-copy">© {new Date().getFullYear()} {site.nomeCompleto} · <a href="/politica-de-privacidade/">Política de privacidade</a></p>
@@ -29,9 +27,11 @@ import Icone from './Icone.astro';
   .rod-topo a { text-decoration: none; font-size: 0.9rem; opacity: 0.8; }
   .rod-topo a:hover { opacity: 1; }
   .rod-insta :global(svg) { width: 24px; height: 24px; }
-  .rod-marcas { display: flex; align-items: baseline; gap: 10px 18px; flex-wrap: wrap; padding: 28px 0; font-size: 0.8rem; }
-  .rod-marcas span { text-transform: uppercase; letter-spacing: 0.18em; opacity: 0.5; }
-  .rod-marcas a { font-family: var(--serif); font-size: 1.3rem; text-decoration: none; margin-right: 24px; }
-  .rod-legal { font-size: 0.75rem; line-height: 1.6; opacity: 0.55; max-width: 110ch; }
+  .rod-marcas { display: flex; align-items: center; gap: 24px 56px; flex-wrap: wrap; padding: 36px 0; }
+  .rod-marcas a { display: grid; gap: 10px; text-decoration: none; }
+  .rod-marcas span { font-size: 0.78rem; opacity: 0.6; }
+  .rod-marcas img { height: 44px; width: auto; opacity: 0.85; transition: opacity 0.3s; }
+  .rod-marcas a:hover img { opacity: 1; }
+    .rod-legal { font-size: 0.75rem; line-height: 1.6; opacity: 0.55; max-width: 110ch; }
   .rod-copy { font-size: 0.8rem; opacity: 0.6; margin-top: 24px; }
 </style>

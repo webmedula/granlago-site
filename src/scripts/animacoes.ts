@@ -174,6 +174,8 @@ if (dlg) {
     atual = (i + fotos.length) % fotos.length;
     img.src = fotos[atual].dataset.lightbox!;
     img.alt = fotos[atual].querySelector('img')?.alt ?? '';
+    const leg = $('[data-lightbox-legenda]', dlg);
+    if (leg) leg.textContent = img.alt + ' (' + (atual + 1) + ' de ' + fotos.length + ')';
   };
   fotos.forEach((b, i) =>
     b.addEventListener('click', () => {
@@ -302,6 +304,22 @@ if (movimento) {
   // Barras de andamento das obras
   $$('[data-progresso]').forEach((el) => {
     gsap.from(el, { scaleX: 0, duration: 1.6, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 92%', once: true } });
+  });
+
+  // Anéis de progresso: o traço cresce até o percentual
+  $$<SVGCircleElement>('[data-anel]').forEach((el) => {
+    gsap.from(el, { strokeDasharray: '0 100', duration: 1.8, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
+  });
+
+  // Foto principal do conceito: abre como uma janela conforme a rolagem
+  $$('[data-revelar-foto]').forEach((el) => {
+    const img = el.querySelector('img');
+    gsap.fromTo(
+      el,
+      { clipPath: 'inset(18% 14% 18% 14% round 16px)' },
+      { clipPath: 'inset(0% 0% 0% 0% round 16px)', ease: 'none', scrollTrigger: { trigger: el, start: 'top 90%', end: 'center 55%', scrub: true } },
+    );
+    if (img) gsap.fromTo(img, { scale: 1.25 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
 
   window.addEventListener('load', () => ScrollTrigger.refresh());

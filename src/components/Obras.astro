@@ -1,20 +1,52 @@
 ---
 import { obras, atualizadoEm } from '../data/obras';
+import Foto from './Foto.astro';
+const media = (itens: { percentual: number | null }[]) => {
+  const v = itens.filter((i) => i.percentual !== null).map((i) => i.percentual as number);
+  return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : null;
+};
+const etapas = obras.map((e) => ({ ...e, media: media(e.itens) }));
+const todos = obras.flatMap((e) => e.itens);
+const concluidos = todos.filter((i) => i.percentual === 100);
+const destaques = [
+  { rotulo: 'Lago', valor: 100 },
+  { rotulo: 'Ruas abertas e lotes marcados', valor: 100 },
+  { rotulo: 'Água tratada e drenagem', valor: 95 },
+];
 ---
 <section class="obras secao escura" id="obras">
   <div class="container">
     <div class="obras-topo">
-      <p class="eyebrow" data-reveal>Andamento das obras</p>
-      <h2 data-reveal>O Gran Lago ganhando forma</h2>
-      {atualizadoEm !== 'CONFIRMAR' && <p class="lead" data-reveal>Atualizado em {atualizadoEm}.</p>}
+      <div class="obras-txt">
+        <h2 data-reveal>O Gran Lago já está saindo do papel</h2>
+        <p class="lead" data-reveal>
+          {concluidos.length} frentes concluídas, incluindo o lago. Acompanhe cada etapa da obra{atualizadoEm !== 'CONFIRMAR' && `, atualizada em ${atualizadoEm}`}.
+        </p>
+        <ul class="obras-dest" data-reveal>
+          {destaques.map((d) => (
+            <li>
+              <span class="anel" style={`--p:${d.valor}`} aria-hidden="true"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="16" /><circle cx="18" cy="18" r="16" pathLength="100" data-anel /></svg></span>
+              <span><strong><span data-contador={d.valor}>{d.valor}</span>%</strong>{d.rotulo}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="obras-fotos" data-reveal="fade">
+        <Foto src="/img/galeria/gran-lago-5.webp" alt="Vista aérea das ruas abertas e da marcação dos lotes" largura={450} altura={600} class="of of-1" data-parallax="-10" />
+        <Foto src="/img/galeria/gran-lago-1.webp" alt="Deck e orla do lago já concluídos" largura={450} altura={600} class="of of-2" data-parallax="8" />
+      </div>
     </div>
+
     <div class="obras-lista">
-      {obras.map((e) => (
+      {etapas.map((e) => (
         <section class="obras-etapa" data-reveal>
-          <h3>{e.etapa}</h3>
+          <header>
+            <h3>{e.etapa}</h3>
+            {e.media !== null && <span class="obras-media">{e.media}%</span>}
+          </header>
           <ul>
             {e.itens.map((it) => (
-              <li>
+              <li class:list={{ ok: it.percentual === 100 }}>
                 <span class="obras-nome">{it.nome}</span>
                 {it.percentual !== null ? (
                   <span class="obras-pct">
@@ -30,19 +62,39 @@ import { obras, atualizadoEm } from '../data/obras';
         </section>
       ))}
     </div>
+    <p class="obras-nota">Previsão de conclusão das últimas frentes: dezembro de 2027.</p>
   </div>
 </section>
 
 <style>
-  .obras-topo { display: grid; gap: 16px; margin-bottom: clamp(40px, 5vw, 64px); }
+  .obras-topo { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(40px, 6vw, 96px); align-items: center; margin-bottom: clamp(56px, 7vw, 96px); }
+  .obras-txt { display: grid; gap: 20px; }
+  .obras-txt h2 { max-width: 14ch; }
+  .obras-dest { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 14px; }
+  .obras-dest li { display: flex; align-items: center; gap: 16px; }
+  .obras-dest li > span:last-child { display: grid; color: var(--fg-soft); font-size: 0.95rem; }
+  .obras-dest strong { font-family: var(--display); font-weight: 400; font-size: 1.9rem; line-height: 1; color: var(--fg); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .anel { width: 56px; height: 56px; flex: none; }
+  .anel svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .anel circle { fill: none; stroke-width: 3; stroke: var(--line); }
+  .anel circle + circle { stroke: var(--acento-texto); stroke-linecap: round; stroke-dasharray: var(--p) 100; }
+  .obras-fotos { position: relative; aspect-ratio: 1; }
+  .obras-fotos :global(.of) { position: absolute; border-radius: var(--raio); }
+  .obras-fotos :global(.of-1) { inset: 0 32% 12% 0; }
+  .obras-fotos :global(.of-2) { inset: 24% 0 0 44%; box-shadow: 0 30px 60px -30px rgba(0,0,0,0.6); }
+
   .obras-lista { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(28px, 4vw, 56px) clamp(24px, 3vw, 48px); }
-  .obras-etapa h3 { padding-bottom: 14px; margin-bottom: 6px; border-bottom: 1px solid var(--line); }
+  .obras-etapa header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-bottom: 14px; margin-bottom: 6px; border-bottom: 1px solid var(--line); }
+  .obras-media { font-variant-numeric: tabular-nums; font-size: 0.9rem; color: var(--acento-texto); font-weight: 600; }
   .obras-etapa ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
   .obras-etapa li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 8px 0; font-size: 0.95rem; }
+  .obras-etapa li.ok .obras-nome { color: var(--fg); }
+  .obras-nome { color: var(--fg-soft); min-width: 0; }
   .obras-prazo { color: var(--fg-soft); font-size: 0.84rem; white-space: nowrap; }
-  .obras-pct { font-variant-numeric: tabular-nums; display: inline-flex; align-items: center; gap: 10px; color: var(--acento-texto); font-size: 0.84rem; font-weight: 600; white-space: nowrap; }
+  .obras-pct { display: inline-flex; align-items: center; gap: 10px; color: var(--acento-texto); font-size: 0.84rem; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .obras-barra { width: 48px; height: 3px; }
   .obras-barra span { display: block; height: 100%; border-radius: 3px; background: currentColor; transform-origin: left; transform: scaleX(var(--p)); }
-  @media (max-width: 1000px) { .obras-lista { grid-template-columns: 1fr 1fr; } }
+  .obras-nota { margin-top: 40px; font-size: 0.85rem; color: var(--fg-soft); }
+  @media (max-width: 1000px) { .obras-lista { grid-template-columns: 1fr 1fr; } .obras-topo { grid-template-columns: 1fr; } }
   @media (max-width: 640px) { .obras-lista { grid-template-columns: 1fr; } }
 </style>

@@ -1,44 +1,44 @@
 ---
 import { galeria } from '../data/site';
 import Icone from './Icone.astro';
-interface Props { limite?: number; titulo?: boolean }
-const { limite = 8, titulo = true } = Astro.props;
-const itens = galeria.slice(0, limite);
+interface Props { completa?: boolean }
+const { completa = false } = Astro.props;
+// Seleção da home: alterna fotos verticais e horizontais
+const selecao = [11, 21, 13, 22, 3, 30, 16, 28, 26];
+const itens = completa ? galeria : selecao.map((n) => galeria[n - 1]);
 ---
 <section class="gal secao" id="galeria">
   <div class="container">
-    {titulo && (
+    {!completa && (
       <div class="gal-topo">
-        <h2 data-reveal>Cada detalhe, desenhado com cuidado</h2>
-        {limite < galeria.length && <a class="link-seta" href="/galeria/" data-reveal>Ver as {galeria.length} imagens <Icone nome="seta" /></a>}
+        <h2 data-reveal>Fotos reais, tiradas no empreendimento</h2>
+        <a class="link-seta" href="/galeria/" data-reveal>Ver as {galeria.length} fotos <Icone nome="seta" /></a>
       </div>
     )}
-    <div class:list={['gal-grid', { completa: !titulo }]}>
+    <div class="gal-grid">
       {itens.map((g) => (
-        <button class="gal-item img-ph" data-reveal data-lightbox={g.src} aria-label={`Ampliar: ${g.alt}`}>
-          <img src={g.src} alt={g.alt} width="1200" height="1500" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'" />
+        <button class:list={['gal-item img-ph', { horizontal: g.horizontal }]} data-reveal data-lightbox={g.src} aria-label={`Ampliar: ${g.alt}`}>
+          <img src={g.src} alt={g.alt} width={g.horizontal ? 800 : 450} height="600" loading="lazy" decoding="async" />
         </button>
       ))}
     </div>
   </div>
 </section>
 
-<dialog class="lb" data-lightbox-dialog aria-label="Imagem ampliada">
+<dialog class="lb" data-lightbox-dialog aria-label="Foto ampliada">
   <img alt="" data-lightbox-img />
+  <p class="lb-legenda" data-lightbox-legenda aria-live="polite"></p>
   <button class="lb-fechar" data-lightbox-fechar aria-label="Fechar"><Icone nome="fechar" /></button>
-  <button class="lb-nav lb-ant" data-lightbox-ant aria-label="Imagem anterior"><Icone nome="anterior" /></button>
-  <button class="lb-nav lb-prox" data-lightbox-prox aria-label="Próxima imagem"><Icone nome="proximo" /></button>
+  <button class="lb-nav lb-ant" data-lightbox-ant aria-label="Foto anterior"><Icone nome="anterior" /></button>
+  <button class="lb-nav lb-prox" data-lightbox-prox aria-label="Próxima foto"><Icone nome="proximo" /></button>
 </dialog>
 
 <style>
   .gal-topo { display: flex; flex-direction: column; gap: 18px; align-items: flex-start; margin-bottom: clamp(40px, 5vw, 64px); }
   .gal-topo h2 { max-width: 16ch; }
-  /* Mosaico assimétrico: 8 imagens em ritmo 2 grandes + 6 menores */
-  .gal-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: clamp(140px, 16vw, 230px); gap: 14px; }
-  .gal-item { display: block; padding: 0; border: 0; border-radius: var(--raio); overflow: hidden; cursor: zoom-in; }
-  .gal-grid:not(.completa) .gal-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
-  .gal-grid:not(.completa) .gal-item:nth-child(6) { grid-column: span 2; grid-row: span 2; }
-  .gal-grid.completa .gal-item:nth-child(5n + 1) { grid-column: span 2; grid-row: span 2; }
+  .gal-grid { display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-flow: dense; gap: 14px; }
+  .gal-item { grid-column: span 2; aspect-ratio: 3 / 4; display: block; padding: 0; border: 0; border-radius: var(--raio); overflow: hidden; cursor: zoom-in; }
+  .gal-item.horizontal { grid-column: span 4; aspect-ratio: auto; }
   .gal-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
   .gal-item:hover img { transform: scale(1.05); }
 
@@ -51,10 +51,10 @@ const itens = galeria.slice(0, limite);
   .lb-fechar { top: 16px; right: 16px; }
   .lb-ant { left: 12px; top: 50%; translate: 0 -50%; }
   .lb-prox { right: 12px; top: 50%; translate: 0 -50%; }
+  .lb-legenda { position: absolute; left: 50%; bottom: 20px; translate: -50% 0; max-width: 80vw; text-align: center; font-size: 0.9rem; color: rgba(255,255,255,0.8); }
   @media (max-width: 767px) {
-    .gal-grid { grid-template-columns: 1fr 1fr; grid-auto-rows: 42vw; gap: 10px; }
-    .gal-grid .gal-item:nth-child(n) { grid-column: auto; grid-row: auto; }
-    .gal-grid .gal-item:nth-child(3n + 1),
-    .gal-grid .gal-item:last-child:nth-child(3n + 2) { grid-column: span 2; }
+    .gal-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .gal-item { grid-column: span 1; }
+    .gal-item.horizontal { grid-column: span 2; aspect-ratio: 4 / 3; }
   }
 </style>

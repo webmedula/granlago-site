@@ -10,7 +10,7 @@ export const site = {
   url: 'https://condominiogranlago.com.br',
   titulo: 'Gran Lago | Condomínio horizontal com lago na GO-020, Goiânia',
   descricao:
-    'Lotes no Gran Lago Condomínio Horizontal, na GO-020: lago, paisagismo biofílico e mais de 40 itens de lazer. Conheça, faça o tour 360 e simule suas parcelas.',
+    'Lotes no Gran Lago Condomínio Horizontal, na GO-020, a 15 minutos do Shopping Flamboyant: lago pronto, 35 mil m² de área verde e mais de 40 itens de lazer.',
   gtm: 'GTM-W29KG9ZZ',
   googleVerification: '',
 
@@ -35,7 +35,7 @@ export const site = {
   },
 
   legal:
-    'Loteamento do tipo fechado denominado Gran Lago Condomínio Horizontal, de responsabilidade da Vale do Jordão Empreendimentos LTDA, inscrita no CNPJ 50.215.980/0001-18. Empreendimento registrado sob a matrícula nº 27.286 no Cartório de Registro de Imóveis de Bela Vista de Goiás - GO. Todas as imagens constantes deste material são ilustrativas. Perspectivas artísticas preliminares, sujeitas a alteração.',
+    'Loteamento do tipo fechado denominado Gran Lago Condomínio Horizontal, de responsabilidade da Vale do Jordão Empreendimentos LTDA, inscrita no CNPJ 50.215.980/0001-18. Empreendimento registrado sob a matrícula nº 27.286 no Cartório de Registro de Imóveis de Bela Vista de Goiás - GO. Fotos reais do empreendimento em obras; itens ainda não concluídos podem sofrer alteração. Perspectivas artísticas preliminares, sujeitas a alteração.',
 };
 
 export const menu = [
@@ -48,9 +48,9 @@ export const menu = [
 ];
 
 export const destaques = [
+  { valor: 15, prefixo: '', sufixo: ' min', rotulo: 'do Shopping Flamboyant, pela GO-020' },
+  { valor: 35, prefixo: '', sufixo: ' mil m²', rotulo: 'de área verde, com paisagismo biofílico' },
   { valor: 40, prefixo: '+', sufixo: '', rotulo: 'itens de lazer distribuídos ao redor do lago' },
-  { valor: 93, prefixo: '', sufixo: '%', rotulo: 'de valorização média dos lotes na GO-020 entre 2019 e 2024*' },
-  { valor: 39, prefixo: '', sufixo: ' anos', rotulo: 'de experiência da Takeda Design no paisagismo biofílico' },
 ];
 
 // Lazer agrupado por tema (a lista original tinha 42 itens com repetições).
@@ -58,56 +58,56 @@ export const lazer = [
   {
     tema: 'Natureza',
     titulo: 'O lago no centro de tudo',
-    imagem: '/img/lazer-natureza.webp',
+    imagem: '/img/galeria/gran-lago-11.webp',
     itens: ['Lago', 'Camping', 'Casa na árvore', 'Praça de aromas', 'Alimentador de pássaros', 'Estar contemplação', 'Chafariz iluminado'],
   },
   {
     tema: 'Esporte',
     titulo: 'Para quem gosta de movimento',
-    imagem: '/img/lazer-esporte.webp',
+    imagem: '/img/galeria/gran-lago-17.webp',
     itens: ['Quadras de beach tennis', 'Quadra de tênis', 'Campo society', 'Quadra poliesportiva', 'Pump track', 'Bike station', 'Estar de slackline'],
   },
   {
     tema: 'Bem-estar',
     titulo: 'Corpo e mente em equilíbrio',
-    imagem: '/img/lazer-bemestar.webp',
+    imagem: '/img/galeria/gran-lago-19.webp',
     itens: ['Academia e piscina', 'Health care', 'Estar fitness', 'Estar refrescante', 'Estar para leitura'],
   },
   {
     tema: 'Gastronomia',
     titulo: 'Encontros com sabor',
-    imagem: '/img/lazer-gastronomia.webp',
+    imagem: '/img/galeria/gran-lago-15.webp',
     itens: ['Espaços gourmet', 'BBQ lounges', 'Beer lounge', 'Wine lounge', 'Mall comercial'],
   },
   {
     tema: 'Família',
     titulo: 'Infância ao ar livre',
-    imagem: '/img/lazer-familia.webp',
+    imagem: '/img/galeria/gran-lago-22.webp',
     itens: ['Playgrounds', 'Play aventura', 'Estar jogos', 'Praça de convívio', 'Praça de eventos com palco', 'Praça de ativações'],
   },
   {
     tema: 'Pet e serviços',
     titulo: 'Tudo pensado nos detalhes',
-    imagem: '/img/lazer-servicos.webp',
+    imagem: '/img/galeria/gran-lago-16.webp',
     itens: ['Pet square', 'Estar pet', 'Portaria', 'Carregador para carro elétrico', 'Calibrador de pneus', 'Banheiros de apoio'],
   },
 ];
 
 export const diferenciais = [
   {
-    titulo: 'Infraestrutura completa',
-    texto: 'Água tratada, drenagem, pavimentação, rede elétrica e iluminação pública entregues pelo empreendedor.',
-    imagem: '/img/dif-energia.webp',
+    titulo: 'Energia subterrânea',
+    texto: 'Rede de baixa tensão enterrada: ruas livres de postes e fios, com a paisagem em primeiro plano.',
+    imagem: '/img/galeria/gran-lago-13.webp',
   },
   {
-    titulo: 'Segurança',
-    texto: 'Portaria, fechamento perimetral e monitoramento para viver com tranquilidade.',
-    imagem: '/img/dif-monitoramento.webp',
+    titulo: 'Monitoramento 24 horas',
+    texto: 'Portaria, fechamento perimetral e vigilância contínua para viver com tranquilidade.',
+    imagem: '',
   },
   {
-    titulo: 'Lazer de clube',
-    texto: 'Mais de 40 itens de lazer distribuídos entre o lago, as praças e as áreas esportivas.',
-    imagem: '/img/dif-lazer.webp',
+    titulo: 'Lazer e bem-estar',
+    texto: 'Mais de 40 itens de lazer entre o lago, as praças, os caminhos e as áreas esportivas.',
+    imagem: '/img/galeria/gran-lago-21.webp',
   },
 ];
 
@@ -116,17 +116,46 @@ export const assinaturas = [
     nome: 'Takeda Design',
     papel: 'Paisagismo',
     texto: 'Com 39 anos de experiência, especialistas em paisagismo biofílico.',
-    logo: '/img/logo-takeda.webp',
+    foto: '/img/takeda.webp',
   },
   {
-    nome: 'All Design · Allan Sávio',
+    nome: 'Allan Sávio · All Design',
     papel: 'Arquitetura',
     texto: 'Projetar lugares acolhedores, plenos de possibilidades para viver, expressando as qualidades essenciais do lugar.',
-    logo: '/img/logo-alldesign.webp',
+    foto: '/img/allan-savio.webp',
   },
 ];
 
-export const galeria = Array.from({ length: 30 }, (_, i) => ({
-  src: `/img/galeria/gran-lago-${i + 1}.webp`,
-  alt: `Perspectiva ilustrativa do Gran Lago ${i + 1}`,
-}));
+// Fotos reais do empreendimento, na ordem em que aparecem na galeria.
+export const galeria = [
+  { src: '/img/galeria/gran-lago-1.webp', alt: 'Deck de madeira à beira do lago, com gramado e caminho', horizontal: false },
+  { src: '/img/galeria/gran-lago-2.webp', alt: 'Bancos ao longo da orla do lago', horizontal: false },
+  { src: '/img/galeria/gran-lago-3.webp', alt: 'Pérgola de madeira na margem do lago', horizontal: false },
+  { src: '/img/galeria/gran-lago-4.webp', alt: 'Painéis solares instalados no empreendimento', horizontal: false },
+  { src: '/img/galeria/gran-lago-5.webp', alt: 'Vista aérea das ruas abertas e da marcação dos lotes', horizontal: false },
+  { src: '/img/galeria/gran-lago-6.webp', alt: 'Caminho de terra batida contornando o lago', horizontal: false },
+  { src: '/img/galeria/gran-lago-7.webp', alt: 'Pérgola e gramado sobre a orla do lago', horizontal: false },
+  { src: '/img/galeria/gran-lago-8.webp', alt: 'Playground de madeira visto de cima', horizontal: false },
+  { src: '/img/galeria/gran-lago-9.webp', alt: 'Playground e deck entre as árvores, com o lago ao fundo', horizontal: true },
+  { src: '/img/galeria/gran-lago-10.webp', alt: 'Playground ao lado do lago', horizontal: false },
+  { src: '/img/galeria/gran-lago-11.webp', alt: 'Lago com pérgola e caminho de contorno', horizontal: false },
+  { src: '/img/galeria/gran-lago-12.webp', alt: 'Vista do lago a partir do alto, com área de convivência', horizontal: false },
+  { src: '/img/galeria/gran-lago-13.webp', alt: 'Vista aérea do lago em meio ao cerrado', horizontal: true },
+  { src: '/img/galeria/gran-lago-14.webp', alt: 'Orla do lago com pérgolas ao fundo', horizontal: false },
+  { src: '/img/galeria/gran-lago-15.webp', alt: 'Caminho curvo com bancos e pérgola ao longo do lago', horizontal: true },
+  { src: '/img/galeria/gran-lago-16.webp', alt: 'Banco e lixeira em meio à mata preservada', horizontal: false },
+  { src: '/img/galeria/gran-lago-17.webp', alt: 'Caminho de passeio entre o lago e as árvores', horizontal: true },
+  { src: '/img/galeria/gran-lago-18.webp', alt: 'Pérgola de madeira sobre o gramado', horizontal: false },
+  { src: '/img/galeria/gran-lago-19.webp', alt: 'Pérgola com vista para o lago', horizontal: false },
+  { src: '/img/galeria/gran-lago-20.webp', alt: 'Caminho de contorno ao lado da orla de pedras', horizontal: false },
+  { src: '/img/galeria/gran-lago-21.webp', alt: 'Casa na árvore construída em madeira', horizontal: false },
+  { src: '/img/galeria/gran-lago-22.webp', alt: 'Escorregador do playground com o lago ao fundo', horizontal: false },
+  { src: '/img/galeria/gran-lago-23.webp', alt: 'Torre do playground com escorregador tubular', horizontal: false },
+  { src: '/img/galeria/gran-lago-24.webp', alt: 'Escorregador tubular do playground', horizontal: true },
+  { src: '/img/galeria/gran-lago-25.webp', alt: 'Guarda-corpo de madeira da casa na árvore', horizontal: false },
+  { src: '/img/galeria/gran-lago-26.webp', alt: 'Casa na árvore entre os troncos', horizontal: false },
+  { src: '/img/galeria/gran-lago-27.webp', alt: 'Varanda coberta da casa na árvore', horizontal: false },
+  { src: '/img/galeria/gran-lago-28.webp', alt: 'Deck coberto com vista para o lago', horizontal: true },
+  { src: '/img/galeria/gran-lago-29.webp', alt: 'Casa na árvore vista de baixo', horizontal: false },
+  { src: '/img/galeria/gran-lago-30.webp', alt: 'Vista aérea do lago e do entorno', horizontal: true },
+];
